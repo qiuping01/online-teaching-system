@@ -39,4 +39,9 @@ public class UserQueryRequest extends PageRequest implements Serializable {
      * 用户角色：user/admin/teacher
      */
     private String userRole;
+
+    /**
+     * 是否批准注册
+     */
+    private Integer isRegister;
 }

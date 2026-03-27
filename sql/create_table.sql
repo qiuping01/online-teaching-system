@@ -20,31 +20,31 @@ create table if not exists user
     isDelete     tinyint      default 0                 not null comment '是否删除',
     isRegister   tinyint      default 0                 not null comment '是否批准注册',
     reviewTime   datetime     default CURRENT_TIMESTAMP not null comment '审批时间',
-    reviewUserId BIGINT                             		not null comment '审批人 id',
+    reviewUserId BIGINT                                 null comment '审批人 id',
     UNIQUE KEY uk_userAccount (userAccount),
     INDEX idx_userName (userName),
     INDEX idx_isRegister (isRegister)
-    ) comment '用户' collate = utf8mb4_unicode_ci;
+) comment '用户' collate = utf8mb4_unicode_ci;
 
 -- 课程表
 CREATE TABLE IF NOT EXISTS course
 (
     id           BIGINT AUTO_INCREMENT COMMENT 'id' PRIMARY KEY,
-    name         VARCHAR(128)                       NOT NULL COMMENT '课程名称',
-    introduction VARCHAR(512)                       NULL COMMENT '课程简介',
-    category     VARCHAR(64)                        NULL COMMENT '课程分类',
-    teacherId    BIGINT                             NOT NULL COMMENT '授课教师 id，关联 user.id',
-    status       VARCHAR(32) DEFAULT 'draft'      NOT NULL COMMENT '状态：draft/published',
-    publishTime  DATETIME                           NULL COMMENT '发布时间',
-    createTime   DATETIME DEFAULT CURRENT_TIMESTAMP NOT NULL COMMENT '创建时间',
-    editTime     DATETIME DEFAULT CURRENT_TIMESTAMP NOT NULL COMMENT '编辑时间',
-    updateTime   DATETIME DEFAULT CURRENT_TIMESTAMP NOT NULL ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
-    isDelete     TINYINT  DEFAULT 0                 NOT NULL COMMENT '是否删除',
+    name         VARCHAR(128)                          NOT NULL COMMENT '课程名称',
+    introduction VARCHAR(512)                          NULL COMMENT '课程简介',
+    category     VARCHAR(64)                           NULL COMMENT '课程分类',
+    teacherId    BIGINT                                NOT NULL COMMENT '授课教师 id，关联 user.id',
+    status       VARCHAR(32) DEFAULT 'draft'           NOT NULL COMMENT '状态：draft/published',
+    publishTime  DATETIME                              NULL COMMENT '发布时间',
+    createTime   DATETIME    DEFAULT CURRENT_TIMESTAMP NOT NULL COMMENT '创建时间',
+    editTime     DATETIME    DEFAULT CURRENT_TIMESTAMP NOT NULL COMMENT '编辑时间',
+    updateTime   DATETIME    DEFAULT CURRENT_TIMESTAMP NOT NULL ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
+    isDelete     TINYINT     DEFAULT 0                 NOT NULL COMMENT '是否删除',
     INDEX idx_name (name),
     INDEX idx_category (category),
     INDEX idx_teacherId (teacherId),
-    FULLTEXT idx_introduction (introduction)        -- 替代普通索引，支持中文需加 ngram parser
-    ) COMMENT '课程' COLLATE = utf8mb4_unicode_ci;
+    FULLTEXT idx_introduction (introduction) -- 替代普通索引，支持中文需加 ngram parser
+) COMMENT '课程' COLLATE = utf8mb4_unicode_ci;
 
 -- 课件表
 CREATE TABLE IF NOT EXISTS courseware
@@ -64,4 +64,7 @@ CREATE TABLE IF NOT EXISTS courseware
     INDEX idx_courseId (courseId),
     INDEX idx_uploadUserId (uploadUserId),
     INDEX idx_downloadCnt (downloadCnt)
-    ) COMMENT '课件' COLLATE = utf8mb4_unicode_ci;
+) COMMENT '课件' COLLATE = utf8mb4_unicode_ci;
+
+ALTER TABLE `user`
+    MODIFY COLUMN `reviewUserId` BIGINT NULL COMMENT '审核人ID';
