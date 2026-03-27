@@ -1,4 +1,4 @@
-package com.ping.edusys.model;
+package com.ping.edusys.model.entity;
 
 import com.baomidou.mybatisplus.annotation.*;
 
@@ -81,7 +81,7 @@ public class User implements Serializable {
     private Date reviewTime;
 
     /**
-     * 上传人 id
+     * 审批人 id
      */
     private Long reviewUserId;
 

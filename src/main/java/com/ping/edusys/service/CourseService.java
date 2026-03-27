@@ -1,6 +1,6 @@
 package com.ping.edusys.service;
 
-import com.ping.edusys.model.Course;
+import com.ping.edusys.model.entity.Course;
 import com.baomidou.mybatisplus.extension.service.IService;
 
 /**

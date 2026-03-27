@@ -20,7 +20,7 @@ create table if not exists user
     isDelete     tinyint      default 0                 not null comment '是否删除',
     isRegister   tinyint      default 0                 not null comment '是否批准注册',
     reviewTime   datetime     default CURRENT_TIMESTAMP not null comment '审批时间',
-    reviewUserId BIGINT                             		not null comment '上传人 id',
+    reviewUserId BIGINT                             		not null comment '审批人 id',
     UNIQUE KEY uk_userAccount (userAccount),
     INDEX idx_userName (userName),
     INDEX idx_isRegister (isRegister)
@@ -56,7 +56,7 @@ CREATE TABLE IF NOT EXISTS courseware
     fileName     VARCHAR(256)                       NOT NULL COMMENT '课件原始文件名',
     fileSize     BIGINT                             NOT NULL COMMENT '文件大小（字节）',
     fileType     VARCHAR(64)                        NOT NULL COMMENT '文件类型（pdf/ppt/video等）',
-    uploadUserId BIGINT                             NOT NULL COMMENT '上传人 id',
+    uploadUserId BIGINT                             NOT NULL COMMENT '审批人 id',
     downloadCnt  INT      DEFAULT 0                 NOT NULL COMMENT '下载次数',
     createTime   DATETIME DEFAULT CURRENT_TIMESTAMP NOT NULL COMMENT '上传时间',
     updateTime   DATETIME DEFAULT CURRENT_TIMESTAMP NOT NULL ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',

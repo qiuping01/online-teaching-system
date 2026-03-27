@@ -1,22 +1,19 @@
-package com.ping.edusys.model;
+package com.ping.edusys.model.vo;
 
-import com.baomidou.mybatisplus.annotation.*;
+import lombok.Data;
 
 import java.io.Serializable;
 import java.util.Date;
-import lombok.Data;
 
 /**
- * 课程
- * @TableName course
+ * 课程视图
  */
-@TableName(value ="course")
 @Data
-public class Course implements Serializable {
+public class CourseVO implements Serializable {
+
     /**
      * id
      */
-    @TableId(type = IdType.ASSIGN_ID)
     private Long id;
 
     /**
@@ -59,17 +56,5 @@ public class Course implements Serializable {
      */
     private Date editTime;
 
-    /**
-     * 更新时间
-     */
-    private Date updateTime;
-
-    /**
-     * 是否删除
-     */
-    @TableLogic
-    private Integer isDelete;
-
-    @TableField(exist = false)
     private static final long serialVersionUID = 1L;
 }
