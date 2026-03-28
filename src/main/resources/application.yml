@@ -18,6 +18,11 @@ server:
   servlet:
     context-path: /api
 
+# 自定义文件存储路径（可选）
+file:
+  upload:
+    path: ./uploads              # 上传文件根目录
+
 mybatis-plus:
   configuration:
     # MyBatis 配置

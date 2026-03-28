@@ -1,5 +1,6 @@
 package com.ping.edusys.controller;
 
+import cn.hutool.core.util.StrUtil;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.ping.edusys.common.BaseResponse;
 import com.ping.edusys.common.DeleteRequest;
@@ -10,6 +11,7 @@ import com.ping.edusys.exception.ErrorCode;
 import com.ping.edusys.exception.ThrowUtils;
 import com.ping.edusys.model.dto.user.*;
 import com.ping.edusys.model.entity.User;
+import com.ping.edusys.model.enums.UserRoleEnum;
 import com.ping.edusys.model.vo.LoginUserVO;
 import com.ping.edusys.model.vo.UserVO;
 import com.ping.edusys.service.UserService;
@@ -129,7 +131,7 @@ public class UserController {
      */
     @GetMapping("/get/vo")
     public BaseResponse<UserVO> getUserVOById(long id, HttpServletRequest request) {
-        BaseResponse<User> response = getUserById(id,null);
+        BaseResponse<User> response = getUserById(id, null);
         User user = response.getData();
         return ResultUtils.success(userService.getUserVO(user));
     }
@@ -150,11 +152,19 @@ public class UserController {
      * 更新用户
      */
     @PostMapping("/update")
-    public BaseResponse<Boolean> userUpdate(@RequestBody UserUpdateRequest userUpdateRequest) {
+    public BaseResponse<Boolean> userUpdate(@RequestBody UserUpdateRequest userUpdateRequest, HttpServletRequest request) {
         ThrowUtils.throwIf(userUpdateRequest == null || userUpdateRequest.getId() == null
                 , ErrorCode.PARAMS_ERROR);
         User user = new User();
         BeanUtils.copyProperties(userUpdateRequest, user);
+        String userRole = user.getUserRole();
+        if (userRole != null && userRole.equals(UserRoleEnum.ADMIN.getValue())) {
+            User loginUser = userService.getLoginUser(request);
+            boolean isAdmin = userService.isAdmin(loginUser);
+            if (!isAdmin) {
+                throw new BusinessException(ErrorCode.NO_AUTH_ERROR, "只有管理员才能修改管理员");
+            }
+        }
         boolean result = userService.updateById(user);
         ThrowUtils.throwIf(!result, ErrorCode.OPERATION_ERROR);
         return ResultUtils.success(true);

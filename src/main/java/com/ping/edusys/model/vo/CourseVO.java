@@ -4,6 +4,7 @@ import lombok.Data;
 
 import java.io.Serializable;
 import java.util.Date;
+import java.util.List;
 
 /**
  * 课程视图
@@ -55,6 +56,16 @@ public class CourseVO implements Serializable {
      * 编辑时间
      */
     private Date editTime;
+
+    /**
+     * 教师
+     */
+    private UserVO userVO;
+
+    /**
+     * 课件
+     */
+    private List<CoursewareVO> coursewareVOList;
 
     private static final long serialVersionUID = 1L;
 }
